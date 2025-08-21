@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (CreateUserResponse);
+  rpc GetUser (GetByUsernameRequest) returns (GetByUsernameResponse);
+  rpc GetAll (GetAllUsersRequest) returns (GetAllUsersResponse);
+  rpc UpdateUser (UpdateUserByUsernameRequest) returns (UpdateUserByUsernameResponse);
+  rpc DeleteUser (DeleteUserByUsernameRequest) returns (DeleteUserByUsernameResponse);
+}
+
+message User {
+  int64 id = 1;
+  string username = 2;
+  string password = 3;
+  string email = 4;
+  string nickname = 5;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string password = 2;
+  string email = 3;
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
+
+message GetAllUsersRequest {
+
+}
+
+message GetAllUsersResponse {
+  repeated User user = 1;
+}
+
+message GetByUsernameRequest {
+  string username = 1;
+}
+
+message GetByUsernameResponse {
+  User user = 1;
+}
+
+message UpdateUserByUsernameRequest {
+  string username = 1;
+  string password = 2;
+  string email = 3;
+}
+
+message UpdateUserByUsernameResponse {
+  User user = 1;
+}
+
+message DeleteUserByUsernameRequest {
+  string username = 1;
+}
+
+message DeleteUserByUsernameResponse {
+  string result = 1;
+}
