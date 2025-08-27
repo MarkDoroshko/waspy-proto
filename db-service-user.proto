@@ -1,0 +1,90 @@
+/**
+В данном случае
+username - логин
+nickname - отображамое имя (в профиле, конфе и т.п.)
+password можно сделать автогенерируемым и отправлять в почту с обязательной сменой при первом логине
+можно запретить пользователям удалять свои профили,
+  только отправить запрос на удаление или по таймауту неактивности (например 180 дней)
+ */
+
+syntax  ="proto3";
+
+package user.v1;
+
+// Эти опции управляют пакетами/классами в сгенерированном коде JVM.
+option java_multiple_files = true;
+option java_package = "org.waspy.dbservice.grpc.user.v1";
+option java_outer_classname = "UserProto";
+
+enum Status {
+  UNKNOWN = 0;
+  OK = 1;
+  ERROR = 2;
+}
+
+message UserInfo {
+  string username = 1;
+  string email = 2;
+  string nickname = 3;
+  string organization = 4;
+}
+
+message GetAllUsersRequest {}
+
+message GetAllUsersResponse {
+  repeated UserInfo users = 1;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string password = 2;
+  string email = 3;
+  string nickname = 4;
+  string organization = 5;
+}
+
+message CreateUserResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetByUsernameRequest {
+  string username = 1;
+}
+
+message GetByUsernameResponse {
+  string username = 1;
+  string email = 2;
+  string nickname = 3;
+  string organization = 4;
+}
+
+message UpdateUserRequest {
+  string username = 1;
+  string password = 2;
+  string email = 3;
+  string nickname = 4;
+  string organization = 5;
+}
+
+message UpdateUserResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message DeleteUserByUsernameRequest {
+  string username = 1;
+}
+
+message DeleteUserByUsernameResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+service UserService {
+  rpc GetAll (GetAllUsersRequest) returns (GetAllUsersResponse);
+  rpc CreateUser (CreateUserRequest) returns (CreateUserResponse);
+  rpc GetUser (GetByUsernameRequest) returns (GetByUsernameResponse);
+  rpc UpdateUser (UpdateUserRequest) returns (UpdateUserResponse);
+  rpc DeleteUser (DeleteUserByUsernameRequest) returns (DeleteUserByUsernameResponse);
+}
